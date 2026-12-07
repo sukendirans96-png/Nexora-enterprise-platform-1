@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  --bg-midnight: #0B0F1A;
+  --bg-surface: #111629;
+  --bg-elevated: #171D36;
+  --text-primary: #F5F7FF;
+  --text-secondary: #C7C1FF;
+  --text-muted: #8E95B8;
+  --border-subtle: rgba(139, 124, 246, 0.16);
+}
+
+html.light {
+  --bg-midnight: #F4F6FB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EEF1FA;
+  --text-primary: #111827;
+  --text-secondary: #4338CA;
+  --text-muted: #5B647D;
+  --border-subtle: rgba(80, 70, 229, 0.16);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-midnight);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+}
+
+.nexora-card-depth {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 12px 28px -12px rgba(7, 10, 20, 0.55),
+    inset 0 1px 0 rgba(245, 247, 255, 0.04);
+}
+
+html.light .nexora-card-depth {
+  box-shadow:
+    0 8px 24px -10px rgba(30, 27, 75, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.nexora-ambient-bg {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(80, 70, 229, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(32, 120, 207, 0.12), transparent 34%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 124, 246, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 124, 246, 0.48);
+}
